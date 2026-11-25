@@ -1,0 +1,11 @@
+{
+  "name": "monty-floor",
+  "version": "0.2.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server/index.mjs",
+    "check": "node scripts/check-setup.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

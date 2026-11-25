@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#111214">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Monty's Floor</title>
+  <link rel="manifest" href="/manifest.json">
+  <link id="favicon-link" rel="icon" type="image/png" href="/api/avatars/brand">
+  <link id="apple-icon-link" rel="apple-touch-icon" href="/api/avatars/brand">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Channels">
+      <header class="sidebar-header">
+        <div class="brand">
+          <img id="brand-avatar" src="/api/avatars/brand" alt="Floor" class="brand-avatar">
+          <div class="brand-meta">
+            <span id="brand-title" class="brand-title">Monty's Floor</span>
+            <span class="brand-sub"><span id="conn-dot" class="conn-dot" aria-hidden="true"></span><span id="conn-label">Live</span></span>
+          </div>
+        </div>
+        <button id="close-drawer-btn" class="icon-btn mobile-only" type="button" aria-label="Close sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+
+      <div class="sidebar-scroll">
+        <div class="section-head">
+          <span>DIRECT MESSAGES</span>
+          <button id="toggle-new-dm" class="section-add-btn" type="button" aria-label="Start new DM thread" title="New DM Thread">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+
+        <div id="new-dm-picker" class="new-dm-picker hidden" role="menu"></div>
+
+        <ul id="channel-list" class="channel-list" role="list"></ul>
+
+        <div class="section-head section-head-rooms">
+          <span>ROOMS</span>
+          <button id="toggle-new-room" class="section-add-btn" type="button" aria-label="Create group room" title="New Room">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+
+        <form id="new-room-card" class="new-room-card hidden">
+          <input id="room-name-input" class="room-input" type="text" maxlength="60" placeholder="#saturday-pivot" required>
+          <div id="room-member-pills" class="room-member-pills"></div>
+          <textarea id="room-opening-input" class="room-textarea" rows="2" placeholder="What are we aligning on? (optional)"></textarea>
+          <label id="room-frame-label" class="room-check-row">
+            <input id="room-frame-check" type="checkbox">
+            <span id="room-frame-text">Have Monty frame it</span>
+          </label>
+          <button id="create-room-submit" class="create-room-btn" type="submit">Create Room</button>
+        </form>
+
+        <ul id="room-list" class="channel-list" role="list"></ul>
+        <div id="rooms-empty" class="rooms-empty hidden">No active rooms yet</div>
+
+        <div id="archived-section" class="archived-section hidden">
+          <button id="archived-toggle" class="section-head archived-toggle" type="button" aria-expanded="false">
+            <span id="archived-label">ARCHIVED (0)</span>
+            <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+          <ul id="archived-list" class="channel-list hidden" role="list"></ul>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main" class="main-pane">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="open-drawer-btn" class="icon-btn mobile-only" type="button" aria-label="Open channels">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <img id="active-avatar" src="/api/avatars/brand" alt="" class="topbar-avatar">
+          <div id="active-avatars" class="topbar-avatars hidden"></div>
+          <div class="topbar-title-wrap">
+            <div class="topbar-title-row">
+              <span id="active-hash" class="topbar-hash hidden">#</span>
+              <button id="channel-title-btn" class="channel-title-btn" type="button" title="Tap to rename thread">
+                <span id="active-title">Floor</span>
+              </button>
+              <input id="channel-rename-input" class="channel-rename-input hidden" type="text" maxlength="60" aria-label="Rename thread">
+            </div>
+            <div id="active-subtitle" class="topbar-sub"></div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="new-thread-btn" class="pill-btn" type="button" title="Start a fresh chat with this agent">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <span>New</span>
+          </button>
+          <button id="archive-btn" class="icon-btn" type="button" title="Archive thread" aria-label="Archive thread">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+          </button>
+          <button id="cockpit-btn" class="pill-btn cockpit-toggle-btn" type="button" title="Link & Foundry Cockpit" aria-expanded="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            <span>Cockpit</span>
+            <span id="cockpit-badge" class="cockpit-badge hidden">0</span>
+          </button>
+        </div>
+      </header>
+
+      <section id="room-strip" class="room-strip hidden" aria-label="Live Room Strip">
+        <div class="room-strip-bar">
+          <button id="strip-toggle-btn" class="strip-counts-btn" type="button" aria-expanded="false">
+            <span id="strip-pill-landed" class="strip-pill strip-pill-landed">Landed (0)</span>
+            <span id="strip-pill-tries" class="strip-pill strip-pill-tries">Try (0)</span>
+            <span id="strip-pill-parked" class="strip-pill strip-pill-parked">Parked (0)</span>
+            <svg class="strip-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="room-strip-right">
+            <div id="saved-badges" class="saved-badges"></div>
+            <button id="close-room-btn" class="close-room-btn" type="button">Close Room</button>
+          </div>
+        </div>
+
+        <div id="room-strip-panel" class="room-strip-panel hidden">
+          <div id="strip-buckets" class="strip-buckets"></div>
+          <form id="strip-add-form" class="strip-add-form">
+            <div class="strip-bucket-select" role="group" aria-label="Strip bucket">
+              <button type="button" class="bucket-chip active" data-bucket="landed">Landed</button>
+              <button type="button" class="bucket-chip" data-bucket="tries">Try</button>
+              <button type="button" class="bucket-chip" data-bucket="parked">Park</button>
+            </div>
+            <div class="strip-add-row">
+              <input id="strip-add-input" class="strip-add-input" type="text" maxlength="240" placeholder="Add decision, riff, or parked idea…">
+              <button class="strip-add-btn" type="submit">Add</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <div id="conn-banner" class="conn-banner hidden">Reconnecting to Monty's Floor…</div>
+
+      <section id="messages" class="messages" aria-live="polite"></section>
+
+      <footer class="composer-wrap">
+        <div id="floor-bar" class="floor-bar hidden">
+          <div id="queue-status" class="queue-status hidden"></div>
+          <div id="floor-chips" class="floor-chips"></div>
+        </div>
+        <form id="composer" class="composer">
+          <textarea id="msg-input" class="msg-input" rows="1" placeholder="Message Monty…" aria-label="Message input"></textarea>
+          <button id="send-btn" class="send-btn" type="submit" aria-label="Send message" title="Send">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+          <button id="stop-btn" class="stop-btn hidden" type="button" aria-label="Stop response" title="Stop">
+            <span class="stop-square"></span>
+          </button>
+        </form>
+      </footer>
+    </main>
+
+    <aside id="cockpit-drawer" class="cockpit-drawer" aria-label="Link and Foundry Cockpit">
+      <header class="cockpit-header">
+        <div class="cockpit-title-wrap">
+          <span class="cockpit-title">Cockpit</span>
+          <span id="cockpit-updated" class="cockpit-updated"></span>
+        </div>
+        <div class="cockpit-header-actions">
+          <button id="cockpit-refresh-btn" class="icon-btn" type="button" title="Refresh Cockpit" aria-label="Refresh Cockpit">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+          <button id="cockpit-close-btn" class="icon-btn" type="button" title="Close Cockpit" aria-label="Close Cockpit">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="cockpit-tabs" role="tablist">
+        <button type="button" class="cockpit-tab active" data-cockpit-tab="link" role="tab" aria-selected="true">
+          <span>The Link</span>
+          <span id="cockpit-link-badge" class="cockpit-tab-badge hidden">0</span>
+        </button>
+        <button type="button" class="cockpit-tab" data-cockpit-tab="foundry" role="tab" aria-selected="false">
+          <span>Foundry</span>
+          <span id="cockpit-foundry-badge" class="cockpit-tab-badge hidden">0</span>
+        </button>
+      </div>
+
+      <div id="cockpit-body" class="cockpit-body">
+        <div id="cockpit-link-pane" class="cockpit-pane">
+          <div class="cockpit-pane-bar">
+            <span class="cockpit-pane-hint">Family board (as Monty)</span>
+            <button id="cockpit-new-link-btn" class="cockpit-action-btn" type="button">+ New Link Post</button>
+          </div>
+          <div id="cockpit-link-content" class="cockpit-stack"></div>
+        </div>
+
+        <div id="cockpit-foundry-pane" class="cockpit-pane hidden">
+          <div id="cockpit-foundry-content" class="cockpit-stack"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="action-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <header class="modal-header">
+        <h2 id="modal-title" class="modal-title">Action</h2>
+        <button id="modal-close-btn" class="icon-btn" type="button" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

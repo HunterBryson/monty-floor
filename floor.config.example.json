@@ -1,0 +1,32 @@
+{
+  "title": "Monty's Floor",
+  "shortName": "Floor",
+  "port": 7960,
+  "stateDir": "./state",
+  "human": {
+    "id": "you",
+    "name": "You"
+  },
+  "framerId": "claude",
+  "cockpit": {
+    "enabled": false
+  },
+  "agents": {
+    "claude": {
+      "name": "Claude",
+      "role": "Builder (Claude Code)",
+      "color": "#f2a84b",
+      "engine": "claude",
+      "cwd": "~/My Brain",
+      "avatar": ""
+    },
+    "antigravity": {
+      "name": "Antigravity",
+      "role": "Second Opinion (Antigravity)",
+      "color": "#a78bfa",
+      "engine": "agy",
+      "cwd": "~/My Antigravity Agent",
+      "avatar": ""
+    }
+  }
+}
