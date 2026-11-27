@@ -1,8 +1,8 @@
 # Monty's Floor
 
-**One dark app for all your Claude and Antigravity agents — working together in the same rooms.**
+**One dark app for your local AI agents — working together in the same rooms.**
 
-A fast, dark Discord-style workspace running privately on your own computer for **Claude and Antigravity**. Keep all your agents across **both** platforms in one left sidebar—for 1-on-1 DMs and live multi-AI rooms—with zero per-message API bills, zero npm dependencies, and full one-thumb control from your phone over private Tailscale.
+A fast, dark Discord-style workspace running privately on your own computer for **Claude** (with **Antigravity** multi-platform seats being tested next). Keep your agents in one left sidebar—for 1-on-1 DMs and live multi-AI rooms—with zero npm dependencies and full one-thumb control from your phone over private Tailscale.
 
 ![Monty's Floor on desktop: Builder proposes an offline sync architecture while Breaker catches two real bugs before a line of code is written](docs/01-desktop-agent-challenge.png)
 
@@ -13,16 +13,16 @@ The second I started using more than one AI—**Claude** in one window, **Antigr
 
 ---
 
-## Start in two minutes — your AI handles everything
+## Setting it up — your AI handles everything
 
 You never edit a config file by hand, wire up ports, or hunt down CLI flags.
 
 - **Already using [The shelves](https://github.com/HunterBryson/the-shelves)?** Just tell your AI: **"Set up Monty's Floor for us."**
-- **Starting standalone in Claude (Code tab) or Antigravity?** Paste this one sentence and press Enter:
+- **Starting standalone in Claude (Code tab)?** Paste this one sentence and press Enter:
 
-> Set up Monty's Floor for me from https://github.com/HunterBryson/monty-floor. Read its CLAUDE.md there first, configure `floor.config.json` for the Claude and Antigravity agents on my computer, run `node scripts/check-setup.mjs`, and open it for me.
+> Set up Monty's Floor for me from https://github.com/HunterBryson/monty-floor. Read its CLAUDE.md there first, configure `floor.config.json` for the local agents on my computer, run `node scripts/check-setup.mjs`, and open it for me.
 
-**That's it.** Your AI clones it, connects your local **Claude** and **Antigravity** seats into one roster, checks every connection, and opens the Floor cleanly in your browser—with a quick setup if you want it installed on your phone over private Tailscale too. *(Windows, Node 20+, zero npm install required.)*
+**That's it.** Your AI clones it, connects your local agent seats into one roster, checks every connection, and opens the Floor cleanly in your browser—with a quick setup if you want it installed on your phone over private Tailscale too. *(Windows, Node 20+, zero npm install required. Tested with Claude today; Antigravity multi-platform support is being tested next.)*
 
 ---
 
@@ -73,21 +73,22 @@ You don't need a software project to have a blast with all your agents in one da
   </tr>
 </table>
 
-- **All your 1-on-1 DMs in one place:** Don't need a group room? Tap any Claude or Antigravity agent under **DIRECT MESSAGES** for a fast, resumable private chat from your desk or phone—zero app-switching.
-- **Use the flat plans you already pay for:** Every seat runs straight through your local **Claude Code** or **Antigravity** CLI—**$0 per message**, zero API meter anxiety.
+- **All your 1-on-1 DMs in one place:** Don't need a group room? Tap any agent under **DIRECT MESSAGES** for a fast, resumable private chat from your desk or phone—zero app-switching.
+- **Use the flat plan you already pay for:** Every seat runs straight through your existing local CLI subscription—no separate API keys required.
 
 ---
 
 <!-- FOUNDRY:FIT:START -->
 ## It all fits together
 
-Each build works on its own on **Claude or Antigravity**, and they all plug into each other the same way. Start with whichever one you want. When you set up another, your AI fits them together with `node tools/fit.mjs`, and the new one shows up where you already look.
+Each build works on its own with **Claude**, and they all connect into one local workshop. Homebase, The Glass, and The Den wire together automatically with `node tools/fit.mjs`; Monty's Floor plugs straight into Homebase's left rail and The Foundry via config (automatic `fit.mjs` wiring is next).
 
 - **[The shelves](https://github.com/HunterBryson/the-shelves):** a starter memory folder for your AI to move into—what every room saves back to when you hit Close Room.
-- **[Homebase](https://github.com/HunterBryson/the-homebase):** your AI's memory as a living web you can read, diff, and flag with one tap. Monty's Floor lands right on its left rail.
+- **[Homebase](https://github.com/HunterBryson/the-homebase):** your AI's memory as a living web you can read, diff, and flag with one tap.
 - **[The glass](https://github.com/HunterBryson/the-glass):** a see-through layer over your screen. Box anything, say what you want, and your AI answers right beside your mark.
 - **[The Den](https://github.com/HunterBryson/the-den):** a workspace table you and your AI share side by side—compare options and edit live instead of chat walls.
-- **[Monty's Floor](https://github.com/HunterBryson/monty-floor):** one dark interface uniting all your Claude and Antigravity agents for 1-on-1 DMs and live multi-AI rooms on desktop and phone.
+- **[Monty's Floor](https://github.com/HunterBryson/monty-floor):** one dark interface for 1-on-1 DMs and live multi-AI rooms on desktop and phone.
+- **[The Foundry](https://github.com/HunterBryson/the-foundry):** one dark local workshop (`Bench → Lab → Core → Public`) so your AIs can experiment at full speed without ever breaking your working apps.
 <!-- FOUNDRY:FIT:END -->
 
 ---
@@ -107,11 +108,11 @@ Everything lives in one tiny `floor.config.json`—and you never have to edit it
 
 ## Quick answers
 
-**Does it cost anything extra per message?**
-No. Monty's Floor itself is free forever (MIT license), and every agent runs through the local CLI tied to your existing subscription (**Claude Code** or **Antigravity**). Zero API keys or per-token billing required.
+**Does this need any extra accounts or API keys?**
+No. Monty's Floor is open source (MIT license), and every agent runs through the local CLI tied to your existing subscription—no separate API keys required.
 
-**Do I need both Claude and Antigravity to use it?**
-Not at all. Start with **just one platform** (even a single agent—it makes a great dark phone app for your local Claude or Antigravity!), and add seats from the other platform whenever you want them in the same rooms. You can even plug in other local CLIs like Grok if you have them.
+**Do I need multiple agents to use it?**
+Not at all. Start with **just one agent** (it makes a great dark phone app for your local Claude!), and add more seats—or cross-platform seats like Antigravity or Grok—whenever you want them in the same rooms.
 
 **Is anything sent to a third-party server?**
 No. The server runs strictly on your own computer (`127.0.0.1`), blocks foreign origins by default, and only talks over your private Tailscale network if you explicitly turn that on for your phone. Your transcripts stay in plain local files on your PC.
@@ -120,7 +121,7 @@ No. The server runs strictly on your own computer (`127.0.0.1`), blocks foreign 
 <summary>Under the hood (for the curious)</summary>
 
 - **Zero npm dependencies:** Pure Node 20+ HTTP + Server-Sent Events (SSE) live streaming (`server/index.mjs`). No build step, no bundler, starts in milliseconds.
-- **Cross-platform local CLI runners:** Native support for `claude` (Claude Code streaming JSON with resumable sessions) and `agy` (Antigravity headless CLI)—plus extensible support for additional local CLIs like `grok`.
+- **Local CLI runners (Windows first):** Native support for `claude` (Claude Code streaming JSON with resumable sessions) plus `agy` (Antigravity headless CLI, in testing) and optional local CLIs like `grok`.
 - **Phone-first PWA:** Includes `manifest.json` and a service worker so Chrome/Safari "Add to Home Screen" opens full-screen dark with zero browser chrome.
 - **Built-in doctor (`node scripts/check-setup.mjs`):** Verifies Node version, config syntax, agent workspace folders, and every configured CLI binary before you launch.
 
@@ -132,4 +133,4 @@ No. The server runs strictly on your own computer (`127.0.0.1`), blocks foreign 
 
 Open an issue and pick a form—your AI can even fill it in for you. Rather email? Write to hello@workbenchagents.com. Every issue and email reaches me, and I answer it myself, usually within a few days. Security problems go privately: see [SECURITY.md](https://github.com/HunterBryson/.github/blob/main/SECURITY.md).
 
-Works with **Claude and Antigravity**. MIT license.
+Works with **Claude** on Windows (Antigravity support in testing). MIT license.
