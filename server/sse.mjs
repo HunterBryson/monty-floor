@@ -7,6 +7,9 @@ const GLOBAL_EVENTS = new Set([
   'room_closing',
   'room_closed',
   'seat_saved',
+  'api_spend',
+  'gauge_updated',
+  'rig_updated',
 ]);
 
 export function createSseHub() {

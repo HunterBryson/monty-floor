@@ -115,7 +115,7 @@ test('multi-AI room: silent post, tap-to-speak delta sync, Live Room Strip, Clos
     cockpitConfig: { enabled: false },
     runnerOverride: async ({ agent, prompt }) => {
       seenPrompts.push({ who: agent.id, prompt });
-      if (prompt.includes('Close Room')) {
+      if (prompt.includes('Closing Room')) {
         return { ok: true, text: `Saved ✓ — ${agent.name} locked room decisions.`, sessionId: `sess-${agent.id}` };
       }
       return { ok: true, text: `${agent.name} reply #${seenPrompts.length}`, sessionId: `sess-${agent.id}` };
@@ -231,4 +231,90 @@ test('restart recovery clears stale thinking lock and parsers handle Claude mult
   });
 
   fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('Parallel swings, flat-plan Models switcher, and The Prism proxy + prompt injection work cleanly', async () => {
+  const http = await import('node:http');
+  const dir = makeTmpDir();
+  const stateDir = path.join(dir, 'state');
+  const agents = makeAgents(dir);
+
+  // Tiny local demo page for The Prism proxy test
+  const upstream = http.createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end('<!doctype html><html><head><title>Demo</title></head><body><h1>Hello Prism</h1></body></html>');
+  });
+  await new Promise((r) => upstream.listen(0, '127.0.0.1', r));
+  const upPort = upstream.address().port;
+
+  const seen = [];
+  const app = createServer({
+    port: 0,
+    stateDir,
+    agents,
+    human: { id: 'alex', name: 'Alex' },
+    framerId: 'lead',
+    cockpitConfig: { enabled: false },
+    previewCapture: false,
+    runnerOverride: async (ctx) => {
+      seen.push(ctx);
+      return { ok: true, text: `${ctx.agent.name} swing`, sessionId: `s-${ctx.agent.id}` };
+    },
+  });
+  await app.start();
+  const base = `http://127.0.0.1:${app.server.address().port}`;
+
+  try {
+    const room = await (await fetch(`${base}/api/channels`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ kind: 'room', name: 'prism-room', members: ['lead', 'builder', 'breaker'] }),
+    })).json();
+
+    // 1. Model swap stays flat-plan (ANTHROPIC_API_KEY stripped)
+    const swap = await fetch(`${base}/api/channels/${room.id}/models`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ agentId: 'builder', model: 'claude-opus-5-5', effort: 'high' }),
+    });
+    assert.equal(swap.status, 200);
+    const swapJson = await swap.json();
+    assert.equal(swapJson.seatModel.model, 'claude-opus-5-5');
+    assert.equal(swapJson.seatModel.useApi, false);
+
+    // 2. Stage a local URL in The Prism (SSRF blocks public hosts)
+    const evil = await fetch(`${base}/api/channels/${room.id}/preview`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: 'https://example.com' }),
+    });
+    assert.equal(evil.status, 403);
+
+    const staged = await (await fetch(`${base}/api/channels/${room.id}/preview`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: `http://127.0.0.1:${upPort}/`, title: 'Demo App' }),
+    })).json();
+    assert.ok(staged.preview.proxyUrl.startsWith('/__preview/'));
+
+    const proxied = await (await fetch(`${base}${staged.preview.proxyUrl}`)).text();
+    assert.ok(proxied.includes('Hello Prism'));
+    assert.ok(proxied.includes('__preview-bridge.js'));
+
+    // 3. Parallel swing runs builder + breaker concurrently and injects The Prism endpoints
+    await fetch(`${base}/api/channels/${room.id}/messages`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: 'Review the demo.', speak: ['builder', 'breaker'], parallel: true }),
+    });
+    await waitUntil(() => seen.length === 2);
+    const b = seen.find((s) => s.agent.id === 'builder');
+    assert.equal(b.invocation.env.ANTHROPIC_API_KEY, undefined);
+    assert.ok(b.prompt.includes('The Prism'));
+    assert.ok(b.prompt.includes('Demo App'));
+  } finally {
+    await app.close();
+    await new Promise((r) => upstream.close(r));
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

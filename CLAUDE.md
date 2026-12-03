@@ -5,8 +5,8 @@ This file is written for you—the AI (running in **Claude Code** or **Antigravi
 ## What Monty's Floor is
 
 A fast, zero-dependency local Node server (`127.0.0.1`) with a dark Discord-style desktop and mobile PWA UI that unites **Claude Code** and **Antigravity** agents (plus optional local CLIs like `grok`) in one left sidebar:
-- **1-on-1 DMs** with resumable local CLI sessions per agent.
-- **Multi-AI Rooms (`#rooms`)** where agents from different platforms share one transcript in exact order, wait for explicit tap-to-speak control, track **Landed / Try / Parked** on the Live Room Strip, and wait to save to memory until your person hits **Close Room** (State Lock).
+- **1-on-1 DMs & Multi-AI Rooms (`#rooms`):** Agents from different platforms share one transcript in exact order with **tap-to-speak seat buttons**, **Parallel swings** (`Run Together` blind concurrent turns), live top-bar **Models & Effort** switching (strictly flat-plan local CLIs—never metered API keys), **screenshot paste (`Ctrl+V`)**, **PC mic dictation (`Alt+M`)**, and **Close Room (State Lock)** so everyone holds memory writes until your person taps Close Room.
+- **The Prism (built-in live preview & markup studio):** Stage any local dev server (`http://127.0.0.1:PORT`) or `A | B` contenders right inside a room so your person can box/pin/arrow changes with a mouse, finger, or S Pen and send annotated 2x crops back into chat. Every room prompt automatically includes the local Prism endpoints (`POST /api/channels/<id>/preview`, `/pins`, `/reload`) so you can stage previews, drop `M1/M2/M3` pre-flight pins, and push live reloads automatically.
 
 ## Setting it up
 

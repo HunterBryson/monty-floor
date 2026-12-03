@@ -50,9 +50,21 @@ Here was my other giant pain point with memory-enabled AIs: the moment you toss 
 ![Desktop State Lock and Cockpit: plain-English summary, Saved checkmarks across all three seats, and the optional side Cockpit drawer](docs/02-desktop-statelock-cockpit.png)
 
 - **While a room is open, everything is safe to riff on:** Ideas are just proposals on the table—**nobody saves to memory mid-discussion.** You can explore bad ideas, argue, pivot three times, and steer freely without worrying that someone is engraving your first shower thought into stone.
-- **Pin what actually survives (`Landed · Try · Parked`):** As good calls emerge, tap **Landed**, **Try**, or **Park** under any message to pin them to the **Live Room Strip** at the top so decisions never get buried 80 messages up.
-- **Hit `Close Room` to lock it in:** Once *you* are happy with where the room landed, click **Close Room**. *That's* the signal—every agent reads the final call, saves only what actually landed into its own **[The shelves](https://github.com/HunterBryson/the-shelves)** memory, and lights up its green **`✓`** badge. Tomorrow's chats start completely caught up, with zero half-baked junk mixed in.
-- **Thumb-tap speaker control + optional Cockpit:** Post silently (`Post only →`) to drop context without triggering replies, tap one name (`@Lead`, `@Builder`, `@Breaker`) to bring that voice in, or tap **`All`** so the room answers in clean order. Toggle **Cockpit** in the top right anytime you want to glance at open flags or active projects beside the chat.
+- **Hit `Close Room` to lock it in:** Once *you* are happy with where the room landed, click **Close Room** in the top bar. *That's* the signal—every agent reads the final call, saves only what actually landed into its own **[The shelves](https://github.com/HunterBryson/the-shelves)** memory, and lights up its green **`✓`** badge. Tomorrow's chats start completely caught up, with zero half-baked junk mixed in.
+- **Full seat buttons + `Parallel` swings:** Drop context silently without triggering replies, tap any agent's seat button right above the composer to bring that voice in, or toggle **`Parallel`** to select multiple seats and fire them blind at the exact same time (`Run Together`) so they can't copy each other's homework.
+- **Live `Models` & Effort switcher (flat plan only):** Click **`Models`** in the top right anytime to swap a seat's model or reasoning effort mid-room without losing context—and check **Save as default** when you want it to stick. Everything runs strictly through your local subscription CLIs with zero metered API billing.
+- **Paste screenshots & talk straight in:** Paste (`Ctrl+V`) or drag-drop screenshots directly into any room with click-to-zoom lightbox viewing, or tap the mic button (**`Alt+M`**) to dictate straight into the composer.
+
+---
+
+## The Prism — mark up live local apps right inside the room
+
+When you're building a webpage or app with your agents, describing *"move that second button slightly left and fix the spacing"* in plain text is painful. **The Prism** is built straight into the Floor (zero extra installs):
+
+- **Auto-discovers local dev servers** (or let any agent stage a live URL—or **`A | B`** takes side by side—directly into the room).
+- **Box, pin, or arrow anything** with your mouse, finger, or S Pen while normal scrolling stays click-safe.
+- **Real 2x annotated crops & live reload:** Hitting **Send** captures crisp 2x screenshots + close-up crops around every mark and drops them straight into the room; when your agent fixes it, The Prism reloads in place and flips your marks to green **`✓`** with a **Before / After** peek.
+- **Your AIs already know how to drive it:** Every room automatically hands your agents the local Prism endpoints, so even a brand-new agent can stage previews, drop `M1 / M2 / M3` questions on the page, and push live reloads out of the box.
 
 ---
 

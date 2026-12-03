@@ -21,6 +21,7 @@ const DEFAULT_PUBLIC_AGENTS = {
     role: 'Second Voice (Antigravity)',
     color: '#a78bfa',
     engine: 'agy',
+    model: 'gemini-4-neon-medium',
     cwd: path.join(os.homedir(), 'My Antigravity Agent'),
   },
 };

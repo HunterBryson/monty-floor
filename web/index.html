@@ -7,10 +7,10 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Monty's Floor</title>
+  <title>The Floor</title>
   <link rel="manifest" href="/manifest.json">
-  <link id="favicon-link" rel="icon" type="image/png" href="/api/avatars/brand">
-  <link id="apple-icon-link" rel="apple-touch-icon" href="/api/avatars/brand">
+  <link rel="icon" type="image/png" href="/api/avatars/brand">
+  <link rel="apple-touch-icon" href="/api/avatars/brand">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -22,7 +22,7 @@
         <div class="brand">
           <img id="brand-avatar" src="/api/avatars/brand" alt="Floor" class="brand-avatar">
           <div class="brand-meta">
-            <span id="brand-title" class="brand-title">Monty's Floor</span>
+            <span id="brand-title" class="brand-title">The Floor</span>
             <span class="brand-sub"><span id="conn-dot" class="conn-dot" aria-hidden="true"></span><span id="conn-label">Live</span></span>
           </div>
         </div>
@@ -56,7 +56,7 @@
           <textarea id="room-opening-input" class="room-textarea" rows="2" placeholder="What are we aligning on? (optional)"></textarea>
           <label id="room-frame-label" class="room-check-row">
             <input id="room-frame-check" type="checkbox">
-            <span id="room-frame-text">Have Monty frame it</span>
+            <span id="room-frame-text">Have lead frame it</span>
           </label>
           <button id="create-room-submit" class="create-room-btn" type="submit">Create Room</button>
         </form>
@@ -94,14 +94,25 @@
           </div>
         </div>
         <div class="topbar-actions">
-          <button id="new-thread-btn" class="pill-btn" type="button" title="Start a fresh chat with this agent">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-            <span>New</span>
-          </button>
           <button id="archive-btn" class="icon-btn" type="button" title="Archive thread" aria-label="Archive thread">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
           </button>
-          <button id="cockpit-btn" class="pill-btn cockpit-toggle-btn" type="button" title="Link & Foundry Cockpit" aria-expanded="false">
+          <span id="saved-badges" class="saved-count-badge hidden"></span>
+          <button id="close-room-btn" class="pill-btn close-room-btn hidden" type="button" title="Close Room: every seat saves cleanly">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <span id="close-room-label" class="lbl-long">Close Room</span>
+            <span id="close-room-label-short" class="lbl-short">Close</span>
+          </button>
+          <button id="preview-btn" class="pill-btn preview-toggle-btn" type="button" title="Open The Prism" aria-label="Open The Prism" aria-haspopup="dialog" aria-expanded="false">
+            <svg class="prism-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6 20.4 18.6H3.6z"/><path d="M1.2 13.4 7.9 11.3" opacity=".75"/><path d="M16.4 11.6 22.8 9.2" opacity=".95"/><path d="M16.9 12.9 22.8 13.1" opacity=".7"/><path d="M17.3 14.2 22.2 17" opacity=".45"/></svg>
+            <span class="preview-btn-label">Prism</span>
+            <span id="preview-live-dot" class="preview-live-dot hidden" aria-hidden="true"></span>
+          </button>
+          <button id="models-btn" class="pill-btn models-toggle-btn" type="button" title="Seat models &amp; effort" aria-haspopup="dialog" aria-expanded="false" aria-controls="models-popover">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="7" cy="18" r="2" fill="currentColor"/></svg>
+            <span class="models-btn-label">Models</span>
+          </button>
+          <button id="cockpit-btn" class="pill-btn cockpit-toggle-btn hidden" type="button" title="Cockpit" aria-expanded="false">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
             <span>Cockpit</span>
             <span id="cockpit-badge" class="cockpit-badge hidden">0</span>
@@ -109,54 +120,35 @@
         </div>
       </header>
 
-      <section id="room-strip" class="room-strip hidden" aria-label="Live Room Strip">
-        <div class="room-strip-bar">
-          <button id="strip-toggle-btn" class="strip-counts-btn" type="button" aria-expanded="false">
-            <span id="strip-pill-landed" class="strip-pill strip-pill-landed">Landed (0)</span>
-            <span id="strip-pill-tries" class="strip-pill strip-pill-tries">Try (0)</span>
-            <span id="strip-pill-parked" class="strip-pill strip-pill-parked">Parked (0)</span>
-            <svg class="strip-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
-          </button>
-          <div class="room-strip-right">
-            <div id="saved-badges" class="saved-badges"></div>
-            <button id="close-room-btn" class="close-room-btn" type="button">Close Room</button>
-          </div>
-        </div>
-
-        <div id="room-strip-panel" class="room-strip-panel hidden">
-          <div id="strip-buckets" class="strip-buckets"></div>
-          <form id="strip-add-form" class="strip-add-form">
-            <div class="strip-bucket-select" role="group" aria-label="Strip bucket">
-              <button type="button" class="bucket-chip active" data-bucket="landed">Landed</button>
-              <button type="button" class="bucket-chip" data-bucket="tries">Try</button>
-              <button type="button" class="bucket-chip" data-bucket="parked">Park</button>
-            </div>
-            <div class="strip-add-row">
-              <input id="strip-add-input" class="strip-add-input" type="text" maxlength="240" placeholder="Add decision, riff, or parked idea…">
-              <button class="strip-add-btn" type="submit">Add</button>
-            </div>
-          </form>
-        </div>
-      </section>
-
-      <div id="conn-banner" class="conn-banner hidden">Reconnecting to Monty's Floor…</div>
+      <div id="conn-banner" class="conn-banner hidden">Reconnecting to The Floor…</div>
 
       <section id="messages" class="messages" aria-live="polite"></section>
 
-      <footer class="composer-wrap">
+      <footer id="composer-wrap" class="composer-wrap">
         <div id="floor-bar" class="floor-bar hidden">
           <div id="queue-status" class="queue-status hidden"></div>
           <div id="floor-chips" class="floor-chips"></div>
         </div>
         <form id="composer" class="composer">
-          <textarea id="msg-input" class="msg-input" rows="1" placeholder="Message Monty…" aria-label="Message input"></textarea>
-          <button id="send-btn" class="send-btn" type="submit" aria-label="Send message" title="Send">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-          </button>
-          <button id="stop-btn" class="stop-btn hidden" type="button" aria-label="Stop response" title="Stop">
-            <span class="stop-square"></span>
-          </button>
+          <div id="attach-tray" class="attach-tray hidden" aria-label="Pending images"></div>
+          <div class="composer-row">
+            <button id="attach-btn" class="attach-btn" type="button" aria-label="Attach image" title="Attach image (or paste / drop a screenshot)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <input id="file-input" class="hidden" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple tabindex="-1" aria-hidden="true">
+            <textarea id="msg-input" class="msg-input" rows="1" placeholder="Message…" aria-label="Message input"></textarea>
+            <button id="mic-btn" class="attach-btn mic-btn hidden" type="button" aria-label="Voice dictation" aria-pressed="false" title="Dictate with PC mic (Alt+M)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+            </button>
+            <button id="send-btn" class="send-btn" type="submit" aria-label="Send message" title="Send">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+            <button id="stop-btn" class="stop-btn hidden" type="button" aria-label="Stop all responses" title="Stop all">
+              <span class="stop-square"></span>
+            </button>
+          </div>
         </form>
+        <div class="drop-hint" aria-hidden="true">Drop images to attach</div>
       </footer>
     </main>
 
@@ -190,7 +182,7 @@
       <div id="cockpit-body" class="cockpit-body">
         <div id="cockpit-link-pane" class="cockpit-pane">
           <div class="cockpit-pane-bar">
-            <span class="cockpit-pane-hint">Family board (as Monty)</span>
+            <span class="cockpit-pane-hint">Shared board</span>
             <button id="cockpit-new-link-btn" class="cockpit-action-btn" type="button">+ New Link Post</button>
           </div>
           <div id="cockpit-link-content" class="cockpit-stack"></div>
@@ -213,6 +205,159 @@
       </header>
       <div id="modal-body" class="modal-body"></div>
     </div>
+  </div>
+
+  <div id="models-popover" class="models-popover hidden" role="dialog" aria-modal="false" aria-labelledby="models-pop-title">
+    <header class="models-pop-head">
+      <div class="models-pop-title-wrap">
+        <span id="models-pop-title" class="models-pop-title">Models</span>
+        <span id="models-pop-sub" class="models-pop-sub"></span>
+      </div>
+      <button id="models-close-btn" class="icon-btn models-close-btn" type="button" aria-label="Close models">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div id="models-pop-body" class="models-pop-body"></div>
+    <footer class="models-pop-foot">
+      <label class="models-default-toggle" title="Also save each change as this agent's global default for new rooms and chats">
+        <input id="models-save-default" type="checkbox">
+        <span class="models-default-track" aria-hidden="true"></span>
+        <span>Save as default</span>
+      </label>
+    </footer>
+  </div>
+
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Image preview">
+    <img id="lightbox-img" class="lightbox-img" alt="">
+    <button id="lightbox-markup" class="lightbox-markup hidden" type="button" title="Ink this image in The Prism">
+      <svg class="prism-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6 20.4 18.6H3.6z"/><path d="M1.2 13.4 7.9 11.3" opacity=".75"/><path d="M16.4 11.6 22.8 9.2" opacity=".95"/><path d="M16.9 12.9 22.8 13.1" opacity=".7"/><path d="M17.3 14.2 22.2 17" opacity=".45"/></svg><span>Open in Prism</span>
+    </button>
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close image">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <!-- Full-bleed S-Pen The Prism (web/preview-studio.js) -->
+  <div id="preview-studio" class="preview-studio hidden" role="dialog" aria-modal="true" aria-label="The Prism" data-mode="browse">
+    <header class="ps-topbar">
+      <div class="ps-top-left">
+        <button id="ps-close" class="ps-btn ps-close" type="button" title="Back to the Floor (Esc)">← Floor</button>
+        <button id="ps-title" class="ps-title-btn" type="button" aria-haspopup="dialog" aria-expanded="false">
+          <span id="ps-title-text" class="ps-title-text">Preview</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+      <div class="ps-top-right">
+        <div id="ps-viewport" class="ps-seg" role="group" aria-label="Viewport width">
+          <button type="button" data-ps-viewport="desktop" aria-pressed="true" title="True 1440px desktop viewport">1440px</button>
+          <button type="button" data-ps-viewport="phone" aria-pressed="false" title="True 412px phone viewport">412px</button>
+        </div>
+        <button id="ps-fs" class="ps-fs-btn" type="button" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button>
+      </div>
+    </header>
+    <div id="ps-subbar" class="ps-subbar hidden" role="toolbar" aria-label="Compare and view controls">
+      <div id="ps-ab" class="ps-ab-tabs hidden" role="group" aria-label="A | B contender (1 / 2)">
+        <button type="button" data-ps-take="A" aria-pressed="true" title="Take A (1)"><span class="ps-ab-k">A</span><span id="ps-ab-label-a" class="ps-ab-name">Take A</span></button>
+        <button type="button" data-ps-take="B" aria-pressed="false" title="Take B (2)"><span class="ps-ab-k">B</span><span id="ps-ab-label-b" class="ps-ab-name">Take B</span></button>
+      </div>
+      <div class="ps-subbar-right">
+        <button id="ps-pins-toggle" class="ps-btn ps-pins-btn hidden" type="button" aria-pressed="true" title="Show or hide agent pins">Pins</button>
+        <button id="ps-before-btn" class="ps-btn ps-before-btn hidden" type="button" aria-pressed="false" title="Before / After peek (hold Space)">Before</button>
+      </div>
+    </div>
+    <div id="ps-send-menu" class="ps-menu hidden" role="menu" aria-label="Send markup"></div>
+
+    <div id="ps-stage" class="ps-stage">
+      <div id="ps-frame" class="ps-frame">
+        <iframe id="ps-iframe" class="ps-iframe" title="The Prism live preview" src="about:blank"></iframe>
+        <div id="ps-before" class="ps-before hidden" aria-hidden="true"><img id="ps-before-img" class="ps-before-img" alt="" draggable="false"><span class="ps-before-pill">BEFORE</span></div>
+      </div>
+      <img id="ps-image" class="ps-image" alt="" draggable="false">
+      <div id="ps-capture" class="ps-capture" aria-hidden="true"></div>
+      <svg id="ps-ink" class="ps-ink" aria-hidden="true">
+        <defs><clipPath id="ps-clip"><rect id="ps-clip-rect" x="0" y="0" width="0" height="0"/></clipPath></defs>
+        <g clip-path="url(#ps-clip)">
+          <g id="ps-marks"></g>
+          <rect id="ps-live-box-glow" class="ps-box-glow" x="0" y="0" width="0" height="0" rx="6" visibility="hidden"/>
+          <rect id="ps-live-box" class="ps-box" x="0" y="0" width="0" height="0" rx="6" visibility="hidden"/>
+          <path id="ps-live-glow" class="ps-path-glow" d=""/>
+          <path id="ps-live" class="ps-path" d=""/>
+          <path id="ps-live-head" class="ps-head" d=""/>
+        </g>
+      </svg>
+      <div id="hover-box" class="ps-hover-box hidden" aria-hidden="true"><span id="ps-hover-label" class="ps-hover-label"></span></div>
+      <div id="ps-badges" class="ps-badges"></div>
+      <div id="ps-pins" class="ps-pins" aria-label="Pre-flight pins"></div>
+      <div id="ps-live-pill" class="ps-live-pill hidden" role="status" aria-live="polite"></div>
+      <div id="ps-status" class="ps-status hidden" role="status"></div>
+
+      <div id="ps-note" class="ps-note hidden" role="dialog" aria-label="Mark note">
+        <div class="ps-note-head">
+          <span class="ps-note-dot" aria-hidden="true"></span>
+          <span id="ps-note-title" class="ps-note-title">#1 · Box</span>
+          <button id="ps-note-del" class="ps-note-del" type="button" aria-label="Delete mark" title="Delete mark">×</button>
+        </div>
+        <div id="ps-note-sub" class="ps-note-sub"></div>
+        <div class="ps-note-row">
+          <input id="ps-note-input" class="ps-note-input" type="text" maxlength="1000" autocomplete="off" enterkeyhint="done" aria-label="Note for this mark">
+          <button id="ps-note-mic" class="ps-note-mic hidden" type="button" aria-pressed="false" aria-label="Dictate note by voice" title="Dictate note by voice">🎤</button>
+          <button id="ps-note-kbd" class="ps-note-kbd hidden" type="button" aria-pressed="false" aria-label="Toggle touch keyboard">⌨</button>
+        </div>
+      </div>
+
+      <!-- Pre-Flight Question Card (M1 · M2 · M3) and Agent Reply Card (emerald ✓ living marks) -->
+      <div id="ps-card" class="ps-card hidden" role="dialog" aria-label="The Prism card">
+        <div class="ps-card-head">
+          <span id="ps-card-chip" class="ps-card-chip">M1</span>
+          <span id="ps-card-title" class="ps-card-title"></span>
+          <span id="ps-card-step" class="ps-card-step"></span>
+          <button id="ps-card-close" class="ps-note-del" type="button" aria-label="Close card" title="Close (Esc)">×</button>
+        </div>
+        <div id="ps-card-body" class="ps-card-body"></div>
+        <div id="ps-card-row" class="ps-note-row">
+          <input id="ps-card-input" class="ps-note-input" type="text" maxlength="600" autocomplete="off" enterkeyhint="send" aria-label="Reply">
+          <button id="ps-card-mic" class="ps-note-mic hidden" type="button" aria-pressed="false" aria-label="Dictate reply by voice" title="Dictate reply by voice">🎤</button>
+          <button id="ps-card-kbd" class="ps-note-kbd hidden" type="button" aria-pressed="false" aria-label="Toggle touch keyboard">⌨</button>
+        </div>
+        <div id="ps-card-actions" class="ps-card-actions"></div>
+      </div>
+    </div>
+
+    <div id="ps-cue" class="ps-cue hidden" aria-hidden="true"></div>
+    <!-- Bottom thumb bar: Undo · Mark (tap = pin, drag = box) · Arrow · Send · Hide. S Pen marks even when nothing is lit. -->
+    <div id="ps-capsule" class="ps-capsule" role="toolbar" aria-label="Markup tools">
+      <button id="ps-undo" class="ps-tool ps-undo" type="button" title="Undo last mark (Ctrl+Z)" disabled><span aria-hidden="true">↶</span> Undo</button>
+      <button type="button" class="ps-tool" data-ps-mode="mark" aria-pressed="false" title="Mark: tap = pin, drag = box (S Pen always marks, even when this is off)"><span aria-hidden="true">▢</span> Mark</button>
+      <button type="button" class="ps-tool" data-ps-mode="arrow" aria-pressed="false" title="Arrow: drag from A to B to move it"><span aria-hidden="true">↗</span> Arrow</button>
+      <button id="ps-send" class="ps-send" type="button" aria-haspopup="menu" aria-expanded="false" title="Send markup (Ctrl+Enter)" disabled><span id="ps-send-label">Send (0)</span></button>
+      <button id="ps-hide" class="ps-tool ps-hide" type="button" title="Hide tools for a clean full-screen view" aria-label="Hide tools"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    </div>
+    <button id="ps-show" class="ps-show" type="button" title="Show tools" aria-label="Show tools" tabindex="-1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>Tools<span id="ps-show-count" class="ps-show-count"></span></button>
+  </div>
+
+  <div id="preview-launcher" class="pv-launcher hidden" role="dialog" aria-label="The Prism">
+    <header class="pv-head">
+      <span class="pv-title"><svg class="prism-icon pv-title-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6 20.4 18.6H3.6z"/><path d="M1.2 13.4 7.9 11.3" opacity=".75"/><path d="M16.4 11.6 22.8 9.2" opacity=".95"/><path d="M16.9 12.9 22.8 13.1" opacity=".7"/><path d="M17.3 14.2 22.2 17" opacity=".45"/></svg>The Prism</span>
+      <button id="pv-launch-refresh" class="pv-icon-btn" type="button" title="Rescan local ports" aria-label="Rescan local ports">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      </button>
+      <button id="pv-launch-close" class="pv-icon-btn" type="button" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </header>
+    <div id="pv-launch-body" class="pv-body"></div>
+    <form id="pv-launch-form" class="pv-form" autocomplete="off">
+      <div class="pv-form-row">
+        <span id="pv-take-a" class="pv-take-tag hidden" aria-hidden="true">A</span>
+        <input id="pv-launch-url" class="pv-input" type="text" inputmode="url" spellcheck="false" placeholder="http://127.0.0.1:5173" aria-label="Local preview URL (Take A)">
+        <button class="pv-go" type="submit">Launch</button>
+      </div>
+      <div id="pv-compare" class="pv-form-row pv-compare hidden">
+        <span class="pv-take-tag is-b" aria-hidden="true">B</span>
+        <input id="pv-launch-url-b" class="pv-input" type="text" inputmode="url" spellcheck="false" placeholder="http://127.0.0.1:5174" aria-label="Contender B URL">
+      </div>
+      <button id="pv-compare-toggle" class="pv-compare-toggle" type="button" aria-expanded="false" aria-controls="pv-compare">+ Compare B (A | B)</button>
+    </form>
   </div>
 
   <div id="toast" class="toast hidden" role="status"></div>
